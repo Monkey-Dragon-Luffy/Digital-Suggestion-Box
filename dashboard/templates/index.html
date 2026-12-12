@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiT SuggestLink | Bahir Dar University</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-identity">
+                <img src="{{ url_for('static', filename='images/bdu-logo.png') }}"
+                     alt="Bahir Dar University emblem"
+                     class="brand-logo">
+
+                <div class="brand-text">
+                    <h2>Bahir Dar University</h2>
+                    <p>Institute of Technology (BiT)</p>
+                </div>
+            </div>
+
+            <div class="brand-name">BiT <span>SuggestLink</span></div>
+           
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <button class="dashboard-link active"
+                id="dashboard-nav"
+                onclick="showDashboard()">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </button>
+
+        <p class="nav-heading category-heading">MESSAGE CATEGORIES</p>
+
+        <!-- SUGGESTIONS -->
+        <div class="nav-category">
+            <button class="nav-category-main"
+                    id="category-Suggestion"
+                    onclick="toggleCategory('Suggestion')">
+                <span class="nav-icon">✦</span>
+                Suggestions
+                <span class="chevron">⌄</span>
+            </button>
+
+            <div class="nav-subcategories" id="submenu-Suggestion" hidden>
+                <button class="nav-subcategory"
+                        data-category="Suggestion"
+                        data-type="Text"
+                        onclick="selectCategory('Suggestion','Text')">
+                    <span class="sub-icon">▤</span> Text Messages
+                </button>
+
+                <button class="nav-subcategory"
+                        data-category="Suggestion"
+                        data-type="Voice"
+                        onclick="selectCategory('Suggestion','Voice')">
+                    <span class="sub-icon">♫</span> Voice Messages
+                </button>
+            </div>
+        </div>
+
+        <!-- COMPLAINTS -->
+        <div class="nav-category">
+            <button class="nav-category-main"
+                    id="category-Complaint"
+                    onclick="toggleCategory('Complaint')">
+                <span class="nav-icon">⚑</span>
+                Complaints
+                <span class="chevron">⌄</span>
+            </button>
+
+            <div class="nav-subcategories" id="submenu-Complaint" hidden>
+                <button class="nav-subcategory"
+                        data-category="Complaint"
+                        data-type="Text"
+                        onclick="selectCategory('Complaint','Text')">
+                    <span class="sub-icon">▤</span> Text Messages
+                </button>
+
+                <button class="nav-subcategory"
+                        data-category="Complaint"
+                        data-type="Voice"
+                        onclick="selectCategory('Complaint','Voice')">
+                    <span class="sub-icon">♫</span> Voice Messages
+                </button>
+            </div>
+        </div>
+
+        <!-- OTHER MESSAGES -->
+        <div class="nav-category">
+            <button class="nav-category-main"
+                    id="category-Other"
+                    onclick="toggleCategory('Other')">
+                <span class="nav-icon">✉</span>
+                Other Messages
+                <span class="chevron">⌄</span>
+            </button>
+
+            <div class="nav-subcategories" id="submenu-Other" hidden>
+                <button class="nav-subcategory"
+                        data-category="Other"
+                        data-type="Text"
+                        onclick="selectCategory('Other','Text')">
+                    <span class="sub-icon">▤</span> Text Messages
+                </button>
+
+                <button class="nav-subcategory"
+                        data-category="Other"
+                        data-type="Voice"
+                        onclick="selectCategory('Other','Voice')">
+                    <span class="sub-icon">♫</span> Voice Messages
+                </button>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="page-intro">
+                <span class="eyebrow">BAHIR DAR UNIVERSITY • BAHIR DAR INSTITUTE OF TECHNOLOGY</span>
+                <h1 id="page-title">Dashboard Overview</h1>
+                <p>Digital Suggestion Box Management System</p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Online
+            </div>
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-strip">
+            <div>
+                <span class="welcome-kicker">YOUR VOICE MATTERS</span>
+                <h2>Welcome to BiT SuggestLink</h2>
+                <p>A digital platform for suggestions, complaints and messages.</p>
+            </div>
+
+            <div class="welcome-mark">BiT</div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-caption">ALL RECEIVED</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <h2 id="total-count">0</h2>
+                <p>Total Messages</p>
+            </div>
+
+            <div class="stat-card stat-suggestion">
+                <div class="stat-top">
+                    <span class="stat-caption">IDEAS & FEEDBACK</span>
+                    <span class="stat-icon">✦</span>
+                </div>
+                <h2 id="suggestion-count">0</h2>
+                <p>Suggestions</p>
+            </div>
+
+            <div class="stat-card stat-complaint">
+                <div class="stat-top">
+                    <span class="stat-caption">ISSUES REPORTED</span>
+                    <span class="stat-icon">⚑</span>
+                </div>
+                <h2 id="complaint-count">0</h2>
+                <p>Complaints</p>
+            </div>
+
+            <div class="stat-card stat-other">
+                <div class="stat-top">
+                    <span class="stat-caption">GENERAL MESSAGES</span>
+                    <span class="stat-icon">✉</span>
+                </div>
+                <h2 id="other-count">0</h2>
+                <p>Other Messages</p>
+            </div>
+
+        </section>
+
+
+        <!-- RECEIVED MESSAGES -->
+        <section class="messages-section" id="messages">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MESSAGE MANAGEMENT</span>
+                    <h2 id="messages-heading">Received Messages</h2>
+                    <p id="filter-description">Showing all received messages</p>
+                </div>
+
+                <span class="inbox-count" id="inbox-count">0 messages</span>
+            </div>
+
+            <div class="message-filters">
+                <button class="filter-button active"
+                        onclick="selectCategory('All','All')">
+                    All Categories
+                </button>
+
+                <button class="filter-button"
+                        onclick="selectCategory('Suggestion','All')">
+                    Suggestions
+                </button>
+
+                <button class="filter-button"
+                        onclick="selectCategory('Complaint','All')">
+                    Complaints
+                </button>
+
+                <button class="filter-button"
+                        onclick="selectCategory('Other','All')">
+                    Other
+                </button>
+            </div>
+
+            <div class="message-filters">
+                <button class="filter-button active"
+                        id="type-all"
+                        onclick="selectType('All')">
+                    All Types
+                </button>
+
+                <button class="filter-button"
+                        id="type-text"
+                        onclick="selectType('Text')">
+                    Text Messages
+                </button>
+
+                <button class="filter-button"
+                        id="type-voice"
+                        onclick="selectType('Voice')">
+                    Voice Messages
+                </button>
+            </div>
+
+            <div id="messages-container">
+                <p class="empty-message">Loading messages...</p>
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM CENTER CREDIT -->
+        <footer class="main-footer">
+            <strong>Developed by Bernabas, Miftah and Mohammed</strong>
+            <span>•</span>
+            Electrical Engineering Students
+            <span>•</span>
+            Bahir Dar University, Institute of Technology
+        </footer>
+
+    </main>
+</div>
+
+
+<script>
+    let allMessages = [];
+    let selectedCategory = "All";
+    let selectedType = "All";
+
+
+    function getCategory(message) {
+        let category = message.category || "Other";
+
+        if (category.toLowerCase() === "comment") {
+            return "Suggestion";
+        }
+
+        return category;
+    }
+
+
+    function getMessageType(message) {
+        if (
+            message.message_type &&
+            message.message_type.toLowerCase() === "voice"
+        ) {
+            return "Voice";
+        }
+
+        if (
+            message.voice_present === true ||
+            message.voice_present === 1
+        ) {
+            return "Voice";
+        }
+
+        return "Text";
+    }
+
+
+    // Expand or collapse one category
+    function toggleCategory(category) {
+        const submenu = document.getElementById("submenu-" + category);
+        const button = document.getElementById("category-" + category);
+
+        const isOpening = submenu.hidden;
+
+        // Close all category menus first
+        ["Suggestion", "Complaint", "Other"].forEach(name => {
+            document.getElementById("submenu-" + name).hidden = true;
+            document.getElementById("category-" + name)
+                .classList.remove("expanded");
+        });
+
+        // Open the selected category
+        if (isOpening) {
+            submenu.hidden = false;
+            button.classList.add("expanded");
+        }
+    }
+
+
+    function showDashboard() {
+        selectedCategory = "All";
+        selectedType = "All";
+
+        ["Suggestion", "Complaint", "Other"].forEach(name => {
+            document.getElementById("submenu-" + name).hidden = true;
+            document.getElementById("category-" + name)
+                .classList.remove("expanded");
+        });
+
+        document.getElementById("page-title").textContent =
+            "Dashboard Overview";
+
+        document.getElementById("messages-heading").textContent =
+            "Received Messages";
+
+        updateActiveButtons();
+        displayMessages();
+    }
+
+
+    function selectCategory(category, type) {
+        selectedCategory = category;
+        selectedType = type;
+
+        if (category !== "All") {
+            ["Suggestion", "Complaint", "Other"].forEach(name => {
+                document.getElementById("submenu-" + name).hidden =
+                    name !== category;
+
+                document.getElementById("category-" + name)
+                    .classList.toggle("expanded", name === category);
+            });
+        } else {
+            ["Suggestion", "Complaint", "Other"].forEach(name => {
+                document.getElementById("submenu-" + name).hidden = true;
+                document.getElementById("category-" + name)
+                    .classList.remove("expanded");
+            });
+        }
+
+        const categoryName =
+            category === "All" ? "All Categories" : category;
+
+        document.getElementById("page-title").textContent =
+            category === "All" ? "Dashboard Overview" : categoryName;
+
+        document.getElementById("messages-heading").textContent =
+            category === "All"
+                ? "Received Messages"
+                : categoryName + " Messages";
+
+        updateActiveButtons();
+        displayMessages();
+    }
+
+
+    function selectType(type) {
+        selectedType = type;
+        updateActiveButtons();
+        displayMessages();
+    }
+
+
+    function updateActiveButtons() {
+        document.querySelectorAll(".nav-subcategory").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.category === selectedCategory &&
+                button.dataset.type === selectedType
+            );
+        });
+
+        document.querySelectorAll(".message-filters button").forEach(button => {
+            button.classList.remove("active");
+
+            const text = button.textContent.trim();
+
+            if (
+                (selectedCategory === "All" && text === "All Categories") ||
+                (selectedCategory === "Suggestion" && text === "Suggestions") ||
+                (selectedCategory === "Complaint" && text === "Complaints") ||
+                (selectedCategory === "Other" && text === "Other")
+            ) {
+                button.classList.add("active");
+            }
+        });
+
+        document.getElementById("type-all").classList.toggle(
+            "active", selectedType === "All"
+        );
+
+        document.getElementById("type-text").classList.toggle(
+            "active", selectedType === "Text"
+        );
+
+        document.getElementById("type-voice").classList.toggle(
+            "active", selectedType === "Voice"
+        );
+
+        document.getElementById("dashboard-nav").classList.toggle(
+            "active", selectedCategory === "All"
+        );
+
+        let description = selectedCategory === "All"
+            ? "Showing all categories"
+            : "Category: " + selectedCategory;
+
+        if (selectedType !== "All") {
+            description += " | Type: " + selectedType + " Messages";
+        }
+
+        document.getElementById("filter-description").textContent =
+            description;
+    }
+
+
+    async function loadMessages() {
+        try {
+            const response = await fetch("/api/messages");
+
+            if (!response.ok) {
+                throw new Error("Could not load messages");
+            }
+
+            const data = await response.json();
+
+            allMessages = Array.isArray(data)
+                ? data
+                : (data.messages || []);
+
+            updateStatistics();
+            displayMessages();
+
+        } catch (error) {
+            console.error("Dashboard error:", error);
+
+            document.getElementById("messages-container").innerHTML =
+                '<p class="error-message">Unable to load messages. Check the Flask server.</p>';
+        }
+    }
+
+
+    function updateStatistics() {
+        document.getElementById("total-count").textContent =
+            allMessages.length;
+
+        document.getElementById("suggestion-count").textContent =
+            allMessages.filter(m =>
+                getCategory(m) === "Suggestion"
+            ).length;
+
+        document.getElementById("complaint-count").textContent =
+            allMessages.filter(m =>
+                getCategory(m) === "Complaint"
+            ).length;
+
+        document.getElementById("other-count").textContent =
+            allMessages.filter(m =>
+                getCategory(m) === "Other"
+            ).length;
+    }
+
+
+    function displayMessages() {
+        const container =
+            document.getElementById("messages-container");
+
+        const filteredMessages = allMessages.filter(message => {
+            const categoryMatches =
+                selectedCategory === "All" ||
+                getCategory(message) === selectedCategory;
+
+            const typeMatches =
+                selectedType === "All" ||
+                getMessageType(message) === selectedType;
+
+            return categoryMatches && typeMatches;
+        });
+
+        document.getElementById("inbox-count").textContent =
+            filteredMessages.length +
+            (filteredMessages.length === 1 ? " message" : " messages");
+
+        if (filteredMessages.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">✉</div>
+                    <strong>No messages found</strong>
+                    <p>There are currently no messages in this selection.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filteredMessages.map(message => {
+            const category = getCategory(message);
+            const type = getMessageType(message);
+
+            const messageText =
+                message.message_text ||
+                message.message ||
+                (type === "Voice" ? "Voice message received" : "");
+
+            const date = message.created_at || message.timestamp || "";
+
+            let voiceDetails = "";
+
+            if (type === "Voice") {
+                const sampleCount = message.voice_sample_count || 0;
+
+                const audioSent =
+                    message.voice_audio_transmitted === true ||
+                    message.voice_audio_transmitted === 1;
+
+                voiceDetails = `
+                    <div class="voice-details">
+                        <strong>♫ Voice Message Information</strong>
+                        <span>Samples recorded: ${sampleCount}</span>
+                        <span>Audio transmitted: ${audioSent ? "Yes" : "No"}</span>
+                        ${!audioSent
+                            ? "<small>Audio playback is not available yet.</small>"
+                            : ""}
+                    </div>
+                `;
+            }
+
+            return `
+                <article class="message-card">
+                    <div class="message-card-top">
+                        <span class="message-id">
+                            MESSAGE #${escapeHTML(String(message.id || ""))}
+                        </span>
+
+                        <div class="message-badges">
+                            <span class="category-badge">
+                                ${escapeHTML(category)}
+                            </span>
+
+                            <span class="type-badge ${type.toLowerCase()}">
+                                ${type} Message
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="message-text">
+                        ${escapeHTML(String(messageText))}
+                    </div>
+
+                    ${voiceDetails}
+
+                    <div class="message-date">
+                        Received: ${escapeHTML(String(date))}
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+
+    function escapeHTML(value) {
+        return value.replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[character]);
+    }
+
+
+    // Initial load and automatic refresh
+    loadMessages();
+    setInterval(loadMessages, 3000);
+</script>
+
+</body>
+</html>
