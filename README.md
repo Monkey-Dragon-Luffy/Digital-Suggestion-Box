@@ -24,5 +24,3 @@ The system uses an ESP32 microcontroller and a simulated electronic circuit.
 ## Development
 
 The project is currently at the simulation stage. Further development and physical implementation will be documented as the project progresses.
-# Digital-Suggestion-Box
-ESP32-based Digital Suggestion Box with keypad input, LCD display, Wi-Fi connectivity, and voice recording functionality.
