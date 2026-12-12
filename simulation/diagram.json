@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "author": "Bernabas Afework (Main)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -172.8,
+      "left": -110.36,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": -61,
+      "left": 451.2,
+      "attrs": { "color": "red", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": -262.6,
+      "left": 451.2,
+      "attrs": { "color": "white", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn3",
+      "top": -205,
+      "left": 451.2,
+      "attrs": { "color": "green", "xray": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn4",
+      "top": -128.2,
+      "left": 451.2,
+      "attrs": { "color": "blue", "xray": "1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -387.6,
+      "left": 128.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd2",
+      "top": -579.2,
+      "left": -138.4,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -292.8,
+      "left": 133.85,
+      "rotate": 90,
+      "attrs": { "value": "330" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -343.2,
+      "left": -315,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": -443.6,
+      "left": -781.6,
+      "attrs": {}
+    },
+    { "type": "wokwi-microsd-card", "id": "sd2", "top": 221.03, "left": -623.93, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": 75.5, "left": 479.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:32", "green", [ "v182.4", "h162.65" ] ],
+    [ "lcd2:VCC", "esp:3V3", "red", [ "h-48", "v403.3" ] ],
+    [ "lcd2:GND", "esp:GND.1", "black", [ "h-57.6", "v537.6" ] ],
+    [ "lcd2:SDA", "esp:21", "green", [ "h-38.4", "v307.4", "h192", "v134.4" ] ],
+    [ "esp:22", "lcd2:SCL", "green", [ "h28.8", "v-115.2", "h-172.8", "v-288.3" ] ],
+    [ "keypad1:R1", "esp:13", "green", [ "v124.8", "h451.05" ] ],
+    [ "keypad1:R2", "esp:14", "#8f4814", [ "v67.2", "h565.85" ] ],
+    [ "esp:26", "keypad1:C2", "magenta", [ "h0" ] ],
+    [ "keypad1:C3", "esp:27", "green", [ "v0" ] ],
+    [ "esp:33", "keypad1:C4", "gold", [ "h-38.25", "h-345.3" ] ],
+    [ "esp:GND.2", "btn4:2.l", "black", [ "h268.8", "v-115.4" ] ],
+    [ "esp:16", "btn2:2.l", "white", [ "h201.6", "v-278.6" ] ],
+    [ "esp:4", "btn4:1.l", "blue", [ "h278.4", "v-96" ] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [ "h-48", "v48.2" ] ],
+    [ "esp:17", "btn3:2.l", "cyan", [ "h230.4", "v-77" ] ],
+    [ "btn3:1.l", "esp:GND.2", "black", [ "h-316.8" ] ],
+    [ "btn2:1.l", "esp:GND.2", "black", [ "h-48", "v192" ] ],
+    [ "keypad1:C1", "esp:25", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.2", "black", [ "v0" ] ],
+    [ "esp:2", "r1:2", "green", [ "h0" ] ],
+    [ "r1:1", "led1:A", "green", [ "h0" ] ],
+    [ "esp:3V3", "sd2:VCC", "red", [ "h-57.45", "v345.6", "v57.46" ] ],
+    [ "esp:5", "sd2:CS", "yellow", [ "h67.2", "v220.8" ] ],
+    [ "sd2:DO", "esp:35", "blue", [ "h115.2", "v0.11", "h19.2", "v-326.4" ] ],
+    [ "esp:12", "sd2:SCK", "green", [ "h-220.65", "v288", "h-220.8" ] ],
+    [ "esp:15", "sd2:DI", "green", [ "v0", "h134.4", "v153.6" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v182.4", "h-768.4", "v-432" ] ],
+    [ "esp:18", "keypad1:R3", "magenta", [ "h48", "v172.8", "h-585.6" ] ],
+    [ "esp:19", "keypad1:R4", "green", [ "h9.6", "v144", "h-518.4" ] ],
+    [ "sd2:GND", "esp:GND.1", "black", [ "h326.4", "v0.11" ] ],
+    [ "esp:23", "btn1:1.l", "yellow", [ "h153.6", "v67.2" ] ],
+    [ "pot1:GND", "esp:GND.2", "black", [ "v153.6", "h-412.8", "v-441.6" ] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v240", "h-692", "v-134.4", "v-393.6" ] ]
+  ],
+  "dependencies": {}
+}
